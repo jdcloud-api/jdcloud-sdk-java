@@ -3,6 +3,9 @@ API版本：1.6.1
 
 | 发布时间      | 版本号   | 更新               | 说明                                                                                                            |
 |-----------|-------|------------------|---------------------------------------------------------------------------------------------------------------|
+| 2026-12-09 | 0.2.15 | 查询支持clientToken，创建支持mode | describeMaintenanceEvents新增可选clientToken参数，按创建时的幂等标识精确查询自定义事件，仅对Maintenance和HpcEvacuate生效；createCustomEventsOnResource新增可选mode参数，VM缺省Recover，可显式选择Repair，HPC固定Repair。 |
+| 2026-11-30 | 0.2.14 | 新增内部创建自定义运维事件接口 | 新增仅内部开放的createInnerCustomEventsOnResource，根据灰度和资源类型选择Recover或Repair；createCustomEventsOnResource移除force参数。 |
+| 2026-11-29 | 0.2.13 | 新增内部创建事件强制参数 | createCustomEventsOnResource新增内部参数force，仅对内部开放；true时跳过灰度校验并透传至scheduled-events，其他参数和资源校验保持不变。 |
 | 2026-11-26 | 0.2.12 | 恢复运维事件查询弃盘标记 | describeMaintenanceEvents响应恢复discardLocalDataDisk字段，用于表示本次迁移是否允许丢弃本地数据盘。 |
 | 2026-11-24 | 0.2.11 | 同步异构计算资源聚合状态过滤 | 查询接口新增nodeState和authorizationState资源聚合后过滤，totalCount调整为过滤后的资源总数；authorizationStatus更名为authorizationState，统一状态及处置建议枚举大小写；创建自定义事件明确支持VM和HPC资源，移除查询响应中的discardLocalDataDisk。 |
 | 2026-11-18 | 0.2.10 | 调整异构计算资源运维事件摘要 | 资源摘要新增内网IP、故障来源、故障类型、关联故障数、节点状态和授权状态；处置建议调整为suggestDecision复合结构，移除activeState和totalFaultCount；Maintenance查询纳入实例异常的维修、重启和观察事件。 |
