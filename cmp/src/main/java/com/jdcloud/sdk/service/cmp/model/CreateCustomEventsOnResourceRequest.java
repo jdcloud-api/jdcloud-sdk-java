@@ -54,6 +54,14 @@ stopped：不自动开机，包括失败后的兜底开机，并跳过原有runn
     private String targetState;
 
     /**
+     * 可选的处置模式。
+云主机实例缺省使用Recover走备机恢复，传Repair时走本地维修。
+异构实例传入该参数时忽略，目前仅支持Repair本地维修。
+
+     */
+    private String mode;
+
+    /**
      * 资源ID，支持i-前缀的VM云主机实例和hpc-前缀的异构计算实例。
      * Required:true
      */
@@ -147,6 +155,31 @@ stopped：不自动开机，包括失败后的兜底开机，并跳过原有runn
      */
     public void setTargetState(String targetState) {
         this.targetState = targetState;
+    }
+
+
+    /**
+     * get 可选的处置模式。
+云主机实例缺省使用Recover走备机恢复，传Repair时走本地维修。
+异构实例传入该参数时忽略，目前仅支持Repair本地维修。
+
+     *
+     * @return
+     */
+    public String getMode() {
+        return mode;
+    }
+
+    /**
+     * set 可选的处置模式。
+云主机实例缺省使用Recover走备机恢复，传Repair时走本地维修。
+异构实例传入该参数时忽略，目前仅支持Repair本地维修。
+
+     *
+     * @param mode
+     */
+    public void setMode(String mode) {
+        this.mode = mode;
     }
 
 
@@ -317,6 +350,24 @@ stopped：不自动开机，包括失败后的兜底开机，并跳过原有runn
      */
     public CreateCustomEventsOnResourceRequest targetState(String targetState) {
         this.targetState = targetState;
+        return this;
+    }
+
+
+    /**
+     * set 可选的处置模式。
+云主机实例缺省使用Recover走备机恢复，传Repair时走本地维修。
+异构实例传入该参数时忽略，目前仅支持Repair本地维修。
+
+     *
+     * @param mode 可选的处置模式。
+云主机实例缺省使用Recover走备机恢复，传Repair时走本地维修。
+异构实例传入该参数时忽略，目前仅支持Repair本地维修。
+
+     * @return CreateCustomEventsOnResourceRequest
+     */
+    public CreateCustomEventsOnResourceRequest mode(String mode) {
+        this.mode = mode;
         return this;
     }
 

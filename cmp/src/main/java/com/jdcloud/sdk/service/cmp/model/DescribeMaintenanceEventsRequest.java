@@ -78,6 +78,14 @@ public class DescribeMaintenanceEventsRequest extends JdcloudRequest implements 
     private String sort;
 
     /**
+     * 创建事件时使用的幂等标识，最多64个字符，按该值精确匹配自定义运维事件。
+仅 eventType 为 Maintenance 或 HpcEvacuate 时生效；其他事件类型传入时返回空列表。
+与 filters 同时传入时取交集。
+
+     */
+    private String clientToken;
+
+    /**
      * &lt;b&gt;filters 中支持使用以下关键字进行过滤&lt;/b&gt;
 &#x60;eventId&#x60;: 运维事件ID，精确匹配，支持多个。
 &#x60;resourceId&#x60;: 资源ID，精确匹配，支持多个。
@@ -215,6 +223,31 @@ public class DescribeMaintenanceEventsRequest extends JdcloudRequest implements 
 
 
     /**
+     * get 创建事件时使用的幂等标识，最多64个字符，按该值精确匹配自定义运维事件。
+仅 eventType 为 Maintenance 或 HpcEvacuate 时生效；其他事件类型传入时返回空列表。
+与 filters 同时传入时取交集。
+
+     *
+     * @return
+     */
+    public String getClientToken() {
+        return clientToken;
+    }
+
+    /**
+     * set 创建事件时使用的幂等标识，最多64个字符，按该值精确匹配自定义运维事件。
+仅 eventType 为 Maintenance 或 HpcEvacuate 时生效；其他事件类型传入时返回空列表。
+与 filters 同时传入时取交集。
+
+     *
+     * @param clientToken
+     */
+    public void setClientToken(String clientToken) {
+        this.clientToken = clientToken;
+    }
+
+
+    /**
     * get &lt;b&gt;filters 中支持使用以下关键字进行过滤&lt;/b&gt;
 &#x60;eventId&#x60;: 运维事件ID，精确匹配，支持多个。
 &#x60;resourceId&#x60;: 资源ID，精确匹配，支持多个。
@@ -341,6 +374,24 @@ public class DescribeMaintenanceEventsRequest extends JdcloudRequest implements 
      */
     public DescribeMaintenanceEventsRequest sort(String sort) {
         this.sort = sort;
+        return this;
+    }
+
+
+    /**
+     * set 创建事件时使用的幂等标识，最多64个字符，按该值精确匹配自定义运维事件。
+仅 eventType 为 Maintenance 或 HpcEvacuate 时生效；其他事件类型传入时返回空列表。
+与 filters 同时传入时取交集。
+
+     *
+     * @param clientToken 创建事件时使用的幂等标识，最多64个字符，按该值精确匹配自定义运维事件。
+仅 eventType 为 Maintenance 或 HpcEvacuate 时生效；其他事件类型传入时返回空列表。
+与 filters 同时传入时取交集。
+
+     * @return DescribeMaintenanceEventsRequest
+     */
+    public DescribeMaintenanceEventsRequest clientToken(String clientToken) {
+        this.clientToken = clientToken;
         return this;
     }
 
