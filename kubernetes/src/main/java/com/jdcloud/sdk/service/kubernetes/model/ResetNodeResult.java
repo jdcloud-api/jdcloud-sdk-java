@@ -40,7 +40,104 @@ public class ResetNodeResult extends JdcloudResult implements java.io.Serializab
 
     private static final long serialVersionUID = 1L;
 
+    /**
+     * 所有成功受理的重置请求均返回此 ID。通过 DescribeOperation 查询本次实际执行的 JKE 步骤（recover、stop、rebuild、start）和失败原因，不展示 CMP 内部进度。
+JKE.NODE_RESET.FAILED 表示确认失败；JKE.NODE_RESET.OUTCOME_UNKNOWN 表示迁移结果未知，请先人工对账，勿直接重试。
 
+     */
+    private String operationId;
+
+    /**
+     * 仅在 recover 为 true 且重置请求成功受理时返回。
+将此值作为 clientToken 查询 CMP 任务。迁移恢复事件异步创建，受理后可能暂时查不到。
+CMP 查询仅覆盖系统重建和启动之前的迁移恢复阶段。
+
+     */
+    private String recoverClientToken;
+
+
+
+    /**
+     * get 所有成功受理的重置请求均返回此 ID。通过 DescribeOperation 查询本次实际执行的 JKE 步骤（recover、stop、rebuild、start）和失败原因，不展示 CMP 内部进度。
+JKE.NODE_RESET.FAILED 表示确认失败；JKE.NODE_RESET.OUTCOME_UNKNOWN 表示迁移结果未知，请先人工对账，勿直接重试。
+
+     *
+     * @return
+     */
+    public String getOperationId() {
+        return operationId;
+    }
+
+    /**
+     * set 所有成功受理的重置请求均返回此 ID。通过 DescribeOperation 查询本次实际执行的 JKE 步骤（recover、stop、rebuild、start）和失败原因，不展示 CMP 内部进度。
+JKE.NODE_RESET.FAILED 表示确认失败；JKE.NODE_RESET.OUTCOME_UNKNOWN 表示迁移结果未知，请先人工对账，勿直接重试。
+
+     *
+     * @param operationId
+     */
+    public void setOperationId(String operationId) {
+        this.operationId = operationId;
+    }
+
+
+    /**
+     * get 仅在 recover 为 true 且重置请求成功受理时返回。
+将此值作为 clientToken 查询 CMP 任务。迁移恢复事件异步创建，受理后可能暂时查不到。
+CMP 查询仅覆盖系统重建和启动之前的迁移恢复阶段。
+
+     *
+     * @return
+     */
+    public String getRecoverClientToken() {
+        return recoverClientToken;
+    }
+
+    /**
+     * set 仅在 recover 为 true 且重置请求成功受理时返回。
+将此值作为 clientToken 查询 CMP 任务。迁移恢复事件异步创建，受理后可能暂时查不到。
+CMP 查询仅覆盖系统重建和启动之前的迁移恢复阶段。
+
+     *
+     * @param recoverClientToken
+     */
+    public void setRecoverClientToken(String recoverClientToken) {
+        this.recoverClientToken = recoverClientToken;
+    }
+
+
+
+    /**
+     * set 所有成功受理的重置请求均返回此 ID。通过 DescribeOperation 查询本次实际执行的 JKE 步骤（recover、stop、rebuild、start）和失败原因，不展示 CMP 内部进度。
+JKE.NODE_RESET.FAILED 表示确认失败；JKE.NODE_RESET.OUTCOME_UNKNOWN 表示迁移结果未知，请先人工对账，勿直接重试。
+
+     *
+     * @param operationId 所有成功受理的重置请求均返回此 ID。通过 DescribeOperation 查询本次实际执行的 JKE 步骤（recover、stop、rebuild、start）和失败原因，不展示 CMP 内部进度。
+JKE.NODE_RESET.FAILED 表示确认失败；JKE.NODE_RESET.OUTCOME_UNKNOWN 表示迁移结果未知，请先人工对账，勿直接重试。
+
+     * @return ResetNodeResult
+     */
+    public ResetNodeResult operationId(String operationId) {
+        this.operationId = operationId;
+        return this;
+    }
+
+
+    /**
+     * set 仅在 recover 为 true 且重置请求成功受理时返回。
+将此值作为 clientToken 查询 CMP 任务。迁移恢复事件异步创建，受理后可能暂时查不到。
+CMP 查询仅覆盖系统重建和启动之前的迁移恢复阶段。
+
+     *
+     * @param recoverClientToken 仅在 recover 为 true 且重置请求成功受理时返回。
+将此值作为 clientToken 查询 CMP 任务。迁移恢复事件异步创建，受理后可能暂时查不到。
+CMP 查询仅覆盖系统重建和启动之前的迁移恢复阶段。
+
+     * @return ResetNodeResult
+     */
+    public ResetNodeResult recoverClientToken(String recoverClientToken) {
+        this.recoverClientToken = recoverClientToken;
+        return this;
+    }
 
 
 }

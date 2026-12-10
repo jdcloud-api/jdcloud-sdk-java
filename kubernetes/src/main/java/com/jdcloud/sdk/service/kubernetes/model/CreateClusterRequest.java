@@ -112,7 +112,7 @@ public class CreateClusterRequest extends JdcloudRequest implements java.io.Seri
     private NodeGroupSpec nodeGroup;
 
     /**
-     * 异构节点组，仅授信网卡模式支持创建(isCreditNic&#x3D;true)
+     * 异构节点组，仅授信网卡模式支持创建(isCreditNic&#x3D;true),不支持同时创建hpcNodeGroup和nodeGroup
      */
     private HpcNodeGroupSpec hpcNodeGroup;
 
@@ -361,7 +361,7 @@ public class CreateClusterRequest extends JdcloudRequest implements java.io.Seri
 
 
     /**
-     * get 异构节点组，仅授信网卡模式支持创建(isCreditNic&#x3D;true)
+     * get 异构节点组，仅授信网卡模式支持创建(isCreditNic&#x3D;true),不支持同时创建hpcNodeGroup和nodeGroup
      *
      * @return
      */
@@ -370,7 +370,7 @@ public class CreateClusterRequest extends JdcloudRequest implements java.io.Seri
     }
 
     /**
-     * set 异构节点组，仅授信网卡模式支持创建(isCreditNic&#x3D;true)
+     * set 异构节点组，仅授信网卡模式支持创建(isCreditNic&#x3D;true),不支持同时创建hpcNodeGroup和nodeGroup
      *
      * @param hpcNodeGroup
      */
@@ -691,9 +691,9 @@ public class CreateClusterRequest extends JdcloudRequest implements java.io.Seri
 
 
     /**
-     * set 异构节点组，仅授信网卡模式支持创建(isCreditNic&#x3D;true)
+     * set 异构节点组，仅授信网卡模式支持创建(isCreditNic&#x3D;true),不支持同时创建hpcNodeGroup和nodeGroup
      *
-     * @param hpcNodeGroup 异构节点组，仅授信网卡模式支持创建(isCreditNic&#x3D;true)
+     * @param hpcNodeGroup 异构节点组，仅授信网卡模式支持创建(isCreditNic&#x3D;true),不支持同时创建hpcNodeGroup和nodeGroup
      * @return CreateClusterRequest
      */
     public CreateClusterRequest hpcNodeGroup(HpcNodeGroupSpec hpcNodeGroup) {

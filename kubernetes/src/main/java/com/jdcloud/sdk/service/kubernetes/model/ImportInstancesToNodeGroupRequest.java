@@ -45,13 +45,11 @@ public class ImportInstancesToNodeGroupRequest extends JdcloudRequest implements
     private List<String> instances;
     /**
      * 导入云主机密码，密码规范参考：[公共参数规范](https://docs.jdcloud.com/cn/virtual-machines/api/general_parameters)
-     * Required:true
      */
-    @Required
     private String password;
 
     /**
-     * SSH密钥对名称，当前仅支持一个。使用中的SSH密钥请勿删除。
+     * SSH密钥对名称，当前仅支持一个。使用中的SSH密钥请勿删除。密码和密钥至少传一个
      */
     
     private List<String> keyNames;
@@ -110,7 +108,7 @@ public class ImportInstancesToNodeGroupRequest extends JdcloudRequest implements
 
 
     /**
-    * get SSH密钥对名称，当前仅支持一个。使用中的SSH密钥请勿删除。
+    * get SSH密钥对名称，当前仅支持一个。使用中的SSH密钥请勿删除。密码和密钥至少传一个
     *
     * @return
     */
@@ -119,7 +117,7 @@ public class ImportInstancesToNodeGroupRequest extends JdcloudRequest implements
     }
 
     /**
-    * set SSH密钥对名称，当前仅支持一个。使用中的SSH密钥请勿删除。
+    * set SSH密钥对名称，当前仅支持一个。使用中的SSH密钥请勿删除。密码和密钥至少传一个
     *
     * @param keyNames
     */
@@ -192,9 +190,9 @@ public class ImportInstancesToNodeGroupRequest extends JdcloudRequest implements
 
 
     /**
-    * set SSH密钥对名称，当前仅支持一个。使用中的SSH密钥请勿删除。
+    * set SSH密钥对名称，当前仅支持一个。使用中的SSH密钥请勿删除。密码和密钥至少传一个
     *
-    * @param keyNames SSH密钥对名称，当前仅支持一个。使用中的SSH密钥请勿删除。
+    * @param keyNames SSH密钥对名称，当前仅支持一个。使用中的SSH密钥请勿删除。密码和密钥至少传一个
     * @return ImportInstancesToNodeGroupRequest
     */
     public ImportInstancesToNodeGroupRequest keyNames(List<String> keyNames) {
@@ -241,7 +239,7 @@ public class ImportInstancesToNodeGroupRequest extends JdcloudRequest implements
     }
 
     /**
-     * add item to SSH密钥对名称，当前仅支持一个。使用中的SSH密钥请勿删除。
+     * add item to SSH密钥对名称，当前仅支持一个。使用中的SSH密钥请勿删除。密码和密钥至少传一个
      *
      * @param keyName
      */

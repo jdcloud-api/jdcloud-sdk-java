@@ -1,11 +1,13 @@
 # 更新历史
 
-API版本：1.4.17
+API版本：1.4.18
 
 | 发布时间       | 版本号    | 更新     | 说明                                                                                                                                                                                          |
 |------------|--------| -------- |---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 未发布        | —      | 新增接口 | `describeLatestOperations` 批量查询最新操作摘要，`describeOperations` 批量查询详情；保留资源隔离、所有者鉴权与单项投影失败信息。                                                                                                    |
-| 未发布        | —      | 新增接口 | `describeLatestOperation` 支持按 clusterId、可选 nodeGroupId 和 operationType 查询最新操作，返回与批量查询一致的扁平摘要及建议轮询间隔；两个 latest 仅返回 currentStageId，阶段明细需调用详情接口；保留无匹配记录时的空 operationId/operationType。          |
+| 2026-12-10       | —      | 更新接口 | resetNode 受理响应新增 operationId，可通过 describeOperation 查询节点重置实际执行的 JKE 步骤（recover/stop/rebuild/start）；新增 node_reset 操作类型及 `JKE.NODE_RESET.FAILED`、`JKE.NODE_RESET.OUTCOME_UNKNOWN` 错误码，后者需人工对账。 |
+| 未发布        | —      | 新增接口 | `describeMonitorCluster` 查询监控实例列表，支持按 instanceId、instanceName、instanceStatus、enableSecondMonitor 过滤，返回实例ID、名称、状态及是否开启第二监控。
+| 2026-11-20        | —      | 新增接口 | `describeLatestOperations` 批量查询最新操作摘要，`describeOperations` 批量查询详情；保留资源隔离、所有者鉴权与单项投影失败信息。                                                                                                    |
+| 2026-11-20        | —      | 新增接口 | `describeLatestOperation` 支持按 clusterId、可选 nodeGroupId 和 operationType 查询最新操作，返回与批量查询一致的扁平摘要及建议轮询间隔；两个 latest 仅返回 currentStageId，阶段明细需调用详情接口；保留无匹配记录时的空 operationId/operationType。          |
 | 2026-11-16 | 1.4.17 | 更新接口 | * 创建异构节点组支持自定义子网、创建异构节点组以及导入节点支持密钥                                                                                                                                                          |
 | 2026-11-13 | 1.4.16 | 更新接口 | * reset节点支持recover                                                                                                                                                                          |
 | 2026-11-12 | 1.4.15 | 更新接口 | * AddClusterNetworkDetail接口对外发布                                                                                                                                                             |
