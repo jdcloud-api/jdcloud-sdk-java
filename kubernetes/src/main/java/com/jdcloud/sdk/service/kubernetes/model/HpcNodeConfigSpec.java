@@ -48,7 +48,7 @@ public class HpcNodeConfigSpec  implements java.io.Serializable {
     private String password;
 
     /**
-     * SSH密钥对名称，当前仅支持一个。使用中的SSH密钥请勿删除。
+     * SSH密钥对名称，当前仅支持一个。使用中的SSH密钥请勿删除。密码和密钥至少传一个
      */
     
     private List<String> keyNames;
@@ -118,7 +118,7 @@ public class HpcNodeConfigSpec  implements java.io.Serializable {
 
 
     /**
-    * get SSH密钥对名称，当前仅支持一个。使用中的SSH密钥请勿删除。
+    * get SSH密钥对名称，当前仅支持一个。使用中的SSH密钥请勿删除。密码和密钥至少传一个
     *
     * @return
     */
@@ -127,7 +127,7 @@ public class HpcNodeConfigSpec  implements java.io.Serializable {
     }
 
     /**
-    * set SSH密钥对名称，当前仅支持一个。使用中的SSH密钥请勿删除。
+    * set SSH密钥对名称，当前仅支持一个。使用中的SSH密钥请勿删除。密码和密钥至少传一个
     *
     * @param keyNames
     */
@@ -257,9 +257,9 @@ public class HpcNodeConfigSpec  implements java.io.Serializable {
 
 
     /**
-    * set SSH密钥对名称，当前仅支持一个。使用中的SSH密钥请勿删除。
+    * set SSH密钥对名称，当前仅支持一个。使用中的SSH密钥请勿删除。密码和密钥至少传一个
     *
-    * @param keyNames SSH密钥对名称，当前仅支持一个。使用中的SSH密钥请勿删除。
+    * @param keyNames SSH密钥对名称，当前仅支持一个。使用中的SSH密钥请勿删除。密码和密钥至少传一个
     * @return HpcNodeConfigSpec
     */
     public HpcNodeConfigSpec keyNames(List<String> keyNames) {
@@ -330,7 +330,7 @@ public class HpcNodeConfigSpec  implements java.io.Serializable {
 
 
     /**
-     * add item to SSH密钥对名称，当前仅支持一个。使用中的SSH密钥请勿删除。
+     * add item to SSH密钥对名称，当前仅支持一个。使用中的SSH密钥请勿删除。密码和密钥至少传一个
      *
      * @param keyName
      */

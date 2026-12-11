@@ -52,6 +52,11 @@ public class ChargeConfigSpec  implements java.io.Serializable {
      */
     private Boolean autoRenew;
 
+    /**
+     * chargeMode&#x3D;prepaid_by_duration 时有效。true 表示包销，false 表示普通包年包月（非包销），默认值为false。
+     */
+    private Boolean isCommitment;
+
 
 
     /**
@@ -130,6 +135,25 @@ public class ChargeConfigSpec  implements java.io.Serializable {
     }
 
 
+    /**
+     * get chargeMode&#x3D;prepaid_by_duration 时有效。true 表示包销，false 表示普通包年包月（非包销），默认值为false。
+     *
+     * @return
+     */
+    public Boolean getIsCommitment() {
+        return isCommitment;
+    }
+
+    /**
+     * set chargeMode&#x3D;prepaid_by_duration 时有效。true 表示包销，false 表示普通包年包月（非包销），默认值为false。
+     *
+     * @param isCommitment
+     */
+    public void setIsCommitment(Boolean isCommitment) {
+        this.isCommitment = isCommitment;
+    }
+
+
 
     /**
      * set 计费类型：按配置（postpaid_by_duration）/包年包月（prepaid_by_duration）
@@ -175,6 +199,18 @@ public class ChargeConfigSpec  implements java.io.Serializable {
      */
     public ChargeConfigSpec autoRenew(Boolean autoRenew) {
         this.autoRenew = autoRenew;
+        return this;
+    }
+
+
+    /**
+     * set chargeMode&#x3D;prepaid_by_duration 时有效。true 表示包销，false 表示普通包年包月（非包销），默认值为false。
+     *
+     * @param isCommitment chargeMode&#x3D;prepaid_by_duration 时有效。true 表示包销，false 表示普通包年包月（非包销），默认值为false。
+     * @return ChargeConfigSpec
+     */
+    public ChargeConfigSpec isCommitment(Boolean isCommitment) {
+        this.isCommitment = isCommitment;
         return this;
     }
 

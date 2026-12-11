@@ -38,7 +38,7 @@ public class Operation  implements java.io.Serializable {
     private String operationId;
 
     /**
-     * 操作类型，例如 cluster_create、nodegroup_create、scale_out、scale_in
+     * 操作类型，例如 cluster_create、nodegroup_create、scale_out、scale_in、node_reset
      */
     private String operationType;
 
@@ -109,7 +109,7 @@ public class Operation  implements java.io.Serializable {
 
 
     /**
-     * get 操作类型，例如 cluster_create、nodegroup_create、scale_out、scale_in
+     * get 操作类型，例如 cluster_create、nodegroup_create、scale_out、scale_in、node_reset
      *
      * @return
      */
@@ -118,7 +118,7 @@ public class Operation  implements java.io.Serializable {
     }
 
     /**
-     * set 操作类型，例如 cluster_create、nodegroup_create、scale_out、scale_in
+     * set 操作类型，例如 cluster_create、nodegroup_create、scale_out、scale_in、node_reset
      *
      * @param operationType
      */
@@ -312,9 +312,9 @@ public class Operation  implements java.io.Serializable {
 
 
     /**
-     * set 操作类型，例如 cluster_create、nodegroup_create、scale_out、scale_in
+     * set 操作类型，例如 cluster_create、nodegroup_create、scale_out、scale_in、node_reset
      *
-     * @param operationType 操作类型，例如 cluster_create、nodegroup_create、scale_out、scale_in
+     * @param operationType 操作类型，例如 cluster_create、nodegroup_create、scale_out、scale_in、node_reset
      * @return Operation
      */
     public Operation operationType(String operationType) {

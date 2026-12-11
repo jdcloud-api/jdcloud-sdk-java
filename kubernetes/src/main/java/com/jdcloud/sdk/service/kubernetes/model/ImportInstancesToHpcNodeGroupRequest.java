@@ -49,7 +49,7 @@ public class ImportInstancesToHpcNodeGroupRequest extends JdcloudRequest impleme
     private String password;
 
     /**
-     * SSH密钥对名称，当前仅支持一个。使用中的SSH密钥请勿删除。
+     * SSH密钥对名称，当前仅支持一个。使用中的SSH密钥请勿删除。密码和密钥至少传一个
      */
     
     private List<String> keyNames;
@@ -108,7 +108,7 @@ public class ImportInstancesToHpcNodeGroupRequest extends JdcloudRequest impleme
 
 
     /**
-    * get SSH密钥对名称，当前仅支持一个。使用中的SSH密钥请勿删除。
+    * get SSH密钥对名称，当前仅支持一个。使用中的SSH密钥请勿删除。密码和密钥至少传一个
     *
     * @return
     */
@@ -117,7 +117,7 @@ public class ImportInstancesToHpcNodeGroupRequest extends JdcloudRequest impleme
     }
 
     /**
-    * set SSH密钥对名称，当前仅支持一个。使用中的SSH密钥请勿删除。
+    * set SSH密钥对名称，当前仅支持一个。使用中的SSH密钥请勿删除。密码和密钥至少传一个
     *
     * @param keyNames
     */
@@ -190,9 +190,9 @@ public class ImportInstancesToHpcNodeGroupRequest extends JdcloudRequest impleme
 
 
     /**
-    * set SSH密钥对名称，当前仅支持一个。使用中的SSH密钥请勿删除。
+    * set SSH密钥对名称，当前仅支持一个。使用中的SSH密钥请勿删除。密码和密钥至少传一个
     *
-    * @param keyNames SSH密钥对名称，当前仅支持一个。使用中的SSH密钥请勿删除。
+    * @param keyNames SSH密钥对名称，当前仅支持一个。使用中的SSH密钥请勿删除。密码和密钥至少传一个
     * @return ImportInstancesToHpcNodeGroupRequest
     */
     public ImportInstancesToHpcNodeGroupRequest keyNames(List<String> keyNames) {
@@ -239,7 +239,7 @@ public class ImportInstancesToHpcNodeGroupRequest extends JdcloudRequest impleme
     }
 
     /**
-     * add item to SSH密钥对名称，当前仅支持一个。使用中的SSH密钥请勿删除。
+     * add item to SSH密钥对名称，当前仅支持一个。使用中的SSH密钥请勿删除。密码和密钥至少传一个
      *
      * @param keyName
      */

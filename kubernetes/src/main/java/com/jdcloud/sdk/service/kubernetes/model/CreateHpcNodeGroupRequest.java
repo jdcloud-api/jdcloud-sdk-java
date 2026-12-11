@@ -30,6 +30,7 @@ import com.jdcloud.sdk.annotation.Required;
 import com.jdcloud.sdk.service.kubernetes.model.HpcNodeConfigSpec;
 import com.jdcloud.sdk.service.kubernetes.model.DiskInitializeSpec;
 import com.jdcloud.sdk.service.kubernetes.model.Tag;
+import com.jdcloud.sdk.service.kubernetes.model.NodeGroupNetworkSpec;
 import com.jdcloud.sdk.service.JdcloudRequest;
 
 /**
@@ -104,6 +105,11 @@ public class CreateHpcNodeGroupRequest extends JdcloudRequest implements java.io
      */
     
     private List<Tag> tags;
+    /**
+     * 异构节点组的网络配置
+     */
+    private NodeGroupNetworkSpec nodeGroupNetwork;
+
     /**
      * 地域 ID
      * Required:true
@@ -323,6 +329,25 @@ public class CreateHpcNodeGroupRequest extends JdcloudRequest implements java.io
 
 
     /**
+     * get 异构节点组的网络配置
+     *
+     * @return
+     */
+    public NodeGroupNetworkSpec getNodeGroupNetwork() {
+        return nodeGroupNetwork;
+    }
+
+    /**
+     * set 异构节点组的网络配置
+     *
+     * @param nodeGroupNetwork
+     */
+    public void setNodeGroupNetwork(NodeGroupNetworkSpec nodeGroupNetwork) {
+        this.nodeGroupNetwork = nodeGroupNetwork;
+    }
+
+
+    /**
      * get 地域 ID
      *
      * @return
@@ -470,6 +495,18 @@ public class CreateHpcNodeGroupRequest extends JdcloudRequest implements java.io
     */
     public CreateHpcNodeGroupRequest tags(List<Tag> tags) {
         this.tags = tags;
+        return this;
+    }
+
+
+    /**
+     * set 异构节点组的网络配置
+     *
+     * @param nodeGroupNetwork 异构节点组的网络配置
+     * @return CreateHpcNodeGroupRequest
+     */
+    public CreateHpcNodeGroupRequest nodeGroupNetwork(NodeGroupNetworkSpec nodeGroupNetwork) {
+        this.nodeGroupNetwork = nodeGroupNetwork;
         return this;
     }
 

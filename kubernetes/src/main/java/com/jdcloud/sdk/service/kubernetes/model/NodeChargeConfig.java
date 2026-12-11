@@ -52,6 +52,21 @@ public class NodeChargeConfig  implements java.io.Serializable {
      */
     private Boolean autoRenew;
 
+    /**
+     * chargeMode&#x3D;prepaid_by_duration 时有效。true 表示包销，false 表示普通包年包月（非包销），默认值为false。
+     */
+    private Boolean isCommitment;
+
+    /**
+     * chargeStatus
+     */
+    private String chargeStatus;
+
+    /**
+     * 过期时间，预付费资源的到期时间，遵循ISO8601标准，使用UTC时间，格式为：YYYY-MM-DDTHH:mm:ssZ，后付费资源此字段内容为空
+     */
+    private String chargeExpiredTime;
+
 
 
     /**
@@ -130,6 +145,63 @@ public class NodeChargeConfig  implements java.io.Serializable {
     }
 
 
+    /**
+     * get chargeMode&#x3D;prepaid_by_duration 时有效。true 表示包销，false 表示普通包年包月（非包销），默认值为false。
+     *
+     * @return
+     */
+    public Boolean getIsCommitment() {
+        return isCommitment;
+    }
+
+    /**
+     * set chargeMode&#x3D;prepaid_by_duration 时有效。true 表示包销，false 表示普通包年包月（非包销），默认值为false。
+     *
+     * @param isCommitment
+     */
+    public void setIsCommitment(Boolean isCommitment) {
+        this.isCommitment = isCommitment;
+    }
+
+
+    /**
+     * get chargeStatus
+     *
+     * @return
+     */
+    public String getChargeStatus() {
+        return chargeStatus;
+    }
+
+    /**
+     * set chargeStatus
+     *
+     * @param chargeStatus
+     */
+    public void setChargeStatus(String chargeStatus) {
+        this.chargeStatus = chargeStatus;
+    }
+
+
+    /**
+     * get 过期时间，预付费资源的到期时间，遵循ISO8601标准，使用UTC时间，格式为：YYYY-MM-DDTHH:mm:ssZ，后付费资源此字段内容为空
+     *
+     * @return
+     */
+    public String getChargeExpiredTime() {
+        return chargeExpiredTime;
+    }
+
+    /**
+     * set 过期时间，预付费资源的到期时间，遵循ISO8601标准，使用UTC时间，格式为：YYYY-MM-DDTHH:mm:ssZ，后付费资源此字段内容为空
+     *
+     * @param chargeExpiredTime
+     */
+    public void setChargeExpiredTime(String chargeExpiredTime) {
+        this.chargeExpiredTime = chargeExpiredTime;
+    }
+
+
 
     /**
      * set 计费类型：按配置(postpaid_by_duration)/包年包月(prepaid_by_duration)
@@ -175,6 +247,42 @@ public class NodeChargeConfig  implements java.io.Serializable {
      */
     public NodeChargeConfig autoRenew(Boolean autoRenew) {
         this.autoRenew = autoRenew;
+        return this;
+    }
+
+
+    /**
+     * set chargeMode&#x3D;prepaid_by_duration 时有效。true 表示包销，false 表示普通包年包月（非包销），默认值为false。
+     *
+     * @param isCommitment chargeMode&#x3D;prepaid_by_duration 时有效。true 表示包销，false 表示普通包年包月（非包销），默认值为false。
+     * @return NodeChargeConfig
+     */
+    public NodeChargeConfig isCommitment(Boolean isCommitment) {
+        this.isCommitment = isCommitment;
+        return this;
+    }
+
+
+    /**
+     * set chargeStatus
+     *
+     * @param chargeStatus 
+     * @return NodeChargeConfig
+     */
+    public NodeChargeConfig chargeStatus(String chargeStatus) {
+        this.chargeStatus = chargeStatus;
+        return this;
+    }
+
+
+    /**
+     * set 过期时间，预付费资源的到期时间，遵循ISO8601标准，使用UTC时间，格式为：YYYY-MM-DDTHH:mm:ssZ，后付费资源此字段内容为空
+     *
+     * @param chargeExpiredTime 过期时间，预付费资源的到期时间，遵循ISO8601标准，使用UTC时间，格式为：YYYY-MM-DDTHH:mm:ssZ，后付费资源此字段内容为空
+     * @return NodeChargeConfig
+     */
+    public NodeChargeConfig chargeExpiredTime(String chargeExpiredTime) {
+        this.chargeExpiredTime = chargeExpiredTime;
         return this;
     }
 
