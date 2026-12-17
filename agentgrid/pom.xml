@@ -7,7 +7,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.jdcloud.sdk</groupId>
   <artifactId>agentgrid</artifactId>
-  <version>1.0.6</version>
+  <version>1.0.22</version>
   <packaging>jar</packaging>
   <name>agentgrid</name>
   <url>http://www.jdcloud.com</url>

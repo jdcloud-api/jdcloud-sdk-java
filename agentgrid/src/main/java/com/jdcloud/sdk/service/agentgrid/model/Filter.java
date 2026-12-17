@@ -29,7 +29,7 @@ import java.util.ArrayList;
 import com.jdcloud.sdk.annotation.Required;
 
 /**
- * runtime 列表过滤条件
+ * 列表查询的过滤条件
  */
 public class Filter  implements java.io.Serializable {
 
@@ -43,7 +43,7 @@ public class Filter  implements java.io.Serializable {
     private String name;
 
     /**
-     * 过滤操作符，支持eq
+     * 过滤操作符，默认 eq；具体过滤键支持精确或模糊匹配以各接口说明为准
      */
     private String operator;
 
@@ -74,7 +74,7 @@ public class Filter  implements java.io.Serializable {
 
 
     /**
-     * get 过滤操作符，支持eq
+     * get 过滤操作符，默认 eq；具体过滤键支持精确或模糊匹配以各接口说明为准
      *
      * @return
      */
@@ -83,7 +83,7 @@ public class Filter  implements java.io.Serializable {
     }
 
     /**
-     * set 过滤操作符，支持eq
+     * set 过滤操作符，默认 eq；具体过滤键支持精确或模糊匹配以各接口说明为准
      *
      * @param operator
      */
@@ -125,9 +125,9 @@ public class Filter  implements java.io.Serializable {
 
 
     /**
-     * set 过滤操作符，支持eq
+     * set 过滤操作符，默认 eq；具体过滤键支持精确或模糊匹配以各接口说明为准
      *
-     * @param operator 过滤操作符，支持eq
+     * @param operator 过滤操作符，默认 eq；具体过滤键支持精确或模糊匹配以各接口说明为准
      * @return Filter
      */
     public Filter operator(String operator) {

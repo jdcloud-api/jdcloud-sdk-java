@@ -24,6 +24,8 @@
 
 package com.jdcloud.sdk.service.agentgrid.model;
 
+import java.util.List;
+import java.util.ArrayList;
 
 /**
  * runtime 网络访问视图
@@ -42,6 +44,11 @@ public class NetworkView  implements java.io.Serializable {
      */
     private Boolean enableSandbox;
 
+    /**
+     * 当前 Runtime 版本配置的额外出站目标网段列表，每项为 IPv4 CIDR。列表仅包含用户配置的网段。未配置自定义网段时，响应可能省略此字段。
+     */
+    
+    private List<String> egressCidrs;
 
 
     /**
@@ -82,6 +89,25 @@ public class NetworkView  implements java.io.Serializable {
     }
 
 
+    /**
+    * get 当前 Runtime 版本配置的额外出站目标网段列表，每项为 IPv4 CIDR。列表仅包含用户配置的网段。未配置自定义网段时，响应可能省略此字段。
+    *
+    * @return
+    */
+    public List<String> getEgressCidrs() {
+        return egressCidrs;
+    }
+
+    /**
+    * set 当前 Runtime 版本配置的额外出站目标网段列表，每项为 IPv4 CIDR。列表仅包含用户配置的网段。未配置自定义网段时，响应可能省略此字段。
+    *
+    * @param egressCidrs
+    */
+    public void setEgressCidrs(List<String> egressCidrs) {
+        this.egressCidrs = egressCidrs;
+    }
+
+
 
     /**
      * set 是否具备访问公网的能力
@@ -107,4 +133,28 @@ public class NetworkView  implements java.io.Serializable {
     }
 
 
+    /**
+    * set 当前 Runtime 版本配置的额外出站目标网段列表，每项为 IPv4 CIDR。列表仅包含用户配置的网段。未配置自定义网段时，响应可能省略此字段。
+    *
+    * @param egressCidrs 当前 Runtime 版本配置的额外出站目标网段列表，每项为 IPv4 CIDR。列表仅包含用户配置的网段。未配置自定义网段时，响应可能省略此字段。
+    * @return NetworkView
+    */
+    public NetworkView egressCidrs(List<String> egressCidrs) {
+        this.egressCidrs = egressCidrs;
+        return this;
+    }
+
+
+
+    /**
+     * add item to 当前 Runtime 版本配置的额外出站目标网段列表，每项为 IPv4 CIDR。列表仅包含用户配置的网段。未配置自定义网段时，响应可能省略此字段。
+     *
+     * @param egressCidr
+     */
+    public void addEgressCidr(String egressCidr) {
+        if (this.egressCidrs == null) {
+            this.egressCidrs = new ArrayList<>();
+        }
+        this.egressCidrs.add(egressCidr);
+    }
 }

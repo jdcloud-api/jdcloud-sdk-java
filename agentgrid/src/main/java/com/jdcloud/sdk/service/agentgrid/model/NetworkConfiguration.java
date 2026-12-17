@@ -24,6 +24,8 @@
 
 package com.jdcloud.sdk.service.agentgrid.model;
 
+import java.util.List;
+import java.util.ArrayList;
 import com.jdcloud.sdk.annotation.Required;
 
 /**
@@ -45,6 +47,11 @@ public class NetworkConfiguration  implements java.io.Serializable {
      */
     private Boolean enableSandbox;
 
+    /**
+     * 当前 Runtime 版本额外允许访问的目标网段，适用于所有网络模式。每项为 IPv4 CIDR，例如 192.0.2.0/24 或 2001:db8::/64。创建时可省略。更新时，省略此字段会继承原列表，传入非空列表会替换原列表，传入空数组 [] 会清空自定义网段。
+     */
+    
+    private List<String> egressCidrs;
 
 
     /**
@@ -85,6 +92,25 @@ public class NetworkConfiguration  implements java.io.Serializable {
     }
 
 
+    /**
+    * get 当前 Runtime 版本额外允许访问的目标网段，适用于所有网络模式。每项为 IPv4 CIDR，例如 192.0.2.0/24 或 2001:db8::/64。创建时可省略。更新时，省略此字段会继承原列表，传入非空列表会替换原列表，传入空数组 [] 会清空自定义网段。
+    *
+    * @return
+    */
+    public List<String> getEgressCidrs() {
+        return egressCidrs;
+    }
+
+    /**
+    * set 当前 Runtime 版本额外允许访问的目标网段，适用于所有网络模式。每项为 IPv4 CIDR，例如 192.0.2.0/24 或 2001:db8::/64。创建时可省略。更新时，省略此字段会继承原列表，传入非空列表会替换原列表，传入空数组 [] 会清空自定义网段。
+    *
+    * @param egressCidrs
+    */
+    public void setEgressCidrs(List<String> egressCidrs) {
+        this.egressCidrs = egressCidrs;
+    }
+
+
 
     /**
      * set 是否具备访问公网的能力
@@ -110,4 +136,28 @@ public class NetworkConfiguration  implements java.io.Serializable {
     }
 
 
+    /**
+    * set 当前 Runtime 版本额外允许访问的目标网段，适用于所有网络模式。每项为 IPv4 CIDR，例如 192.0.2.0/24 或 2001:db8::/64。创建时可省略。更新时，省略此字段会继承原列表，传入非空列表会替换原列表，传入空数组 [] 会清空自定义网段。
+    *
+    * @param egressCidrs 当前 Runtime 版本额外允许访问的目标网段，适用于所有网络模式。每项为 IPv4 CIDR，例如 192.0.2.0/24 或 2001:db8::/64。创建时可省略。更新时，省略此字段会继承原列表，传入非空列表会替换原列表，传入空数组 [] 会清空自定义网段。
+    * @return NetworkConfiguration
+    */
+    public NetworkConfiguration egressCidrs(List<String> egressCidrs) {
+        this.egressCidrs = egressCidrs;
+        return this;
+    }
+
+
+
+    /**
+     * add item to 当前 Runtime 版本额外允许访问的目标网段，适用于所有网络模式。每项为 IPv4 CIDR，例如 192.0.2.0/24 或 2001:db8::/64。创建时可省略。更新时，省略此字段会继承原列表，传入非空列表会替换原列表，传入空数组 [] 会清空自定义网段。
+     *
+     * @param egressCidr
+     */
+    public void addEgressCidr(String egressCidr) {
+        if (this.egressCidrs == null) {
+            this.egressCidrs = new ArrayList<>();
+        }
+        this.egressCidrs.add(egressCidr);
+    }
 }

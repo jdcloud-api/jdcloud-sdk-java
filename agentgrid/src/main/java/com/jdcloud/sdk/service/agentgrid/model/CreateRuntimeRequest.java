@@ -127,7 +127,7 @@ public class CreateRuntimeRequest extends JdcloudRequest implements java.io.Seri
     
     private List<EnvConfiguration> envs;
     /**
-     * Runtime 文件系统配置，最多支持配置 5 个文件系统。
+     * Runtime 文件系统配置，OSS 和 CFS 访问点合计最多 5 个。cfsAccessPoints[].path 指定要挂载的已有 CFS 子目录，省略或传 / 时挂载整个文件系统。
      */
     private FileSystemConfiguration fileSystemConfiguration;
 
@@ -394,7 +394,7 @@ public class CreateRuntimeRequest extends JdcloudRequest implements java.io.Seri
 
 
     /**
-     * get Runtime 文件系统配置，最多支持配置 5 个文件系统。
+     * get Runtime 文件系统配置，OSS 和 CFS 访问点合计最多 5 个。cfsAccessPoints[].path 指定要挂载的已有 CFS 子目录，省略或传 / 时挂载整个文件系统。
      *
      * @return
      */
@@ -403,7 +403,7 @@ public class CreateRuntimeRequest extends JdcloudRequest implements java.io.Seri
     }
 
     /**
-     * set Runtime 文件系统配置，最多支持配置 5 个文件系统。
+     * set Runtime 文件系统配置，OSS 和 CFS 访问点合计最多 5 个。cfsAccessPoints[].path 指定要挂载的已有 CFS 子目录，省略或传 / 时挂载整个文件系统。
      *
      * @param fileSystemConfiguration
      */
@@ -672,9 +672,9 @@ public class CreateRuntimeRequest extends JdcloudRequest implements java.io.Seri
 
 
     /**
-     * set Runtime 文件系统配置，最多支持配置 5 个文件系统。
+     * set Runtime 文件系统配置，OSS 和 CFS 访问点合计最多 5 个。cfsAccessPoints[].path 指定要挂载的已有 CFS 子目录，省略或传 / 时挂载整个文件系统。
      *
-     * @param fileSystemConfiguration Runtime 文件系统配置，最多支持配置 5 个文件系统。
+     * @param fileSystemConfiguration Runtime 文件系统配置，OSS 和 CFS 访问点合计最多 5 个。cfsAccessPoints[].path 指定要挂载的已有 CFS 子目录，省略或传 / 时挂载整个文件系统。
      * @return CreateRuntimeRequest
      */
     public CreateRuntimeRequest fileSystemConfiguration(FileSystemConfiguration fileSystemConfiguration) {
