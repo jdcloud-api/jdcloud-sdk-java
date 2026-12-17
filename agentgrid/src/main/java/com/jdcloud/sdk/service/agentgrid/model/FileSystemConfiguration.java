@@ -28,7 +28,7 @@ import java.util.List;
 import java.util.ArrayList;
 
 /**
- * Runtime 文件系统配置
+ * Runtime 或 Sandbox 的 CFS/OSS 文件系统挂载配置。
  */
 public class FileSystemConfiguration  implements java.io.Serializable {
 

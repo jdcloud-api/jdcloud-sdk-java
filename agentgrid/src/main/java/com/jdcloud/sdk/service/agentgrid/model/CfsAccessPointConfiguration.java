@@ -41,6 +41,15 @@ public class CfsAccessPointConfiguration  implements java.io.Serializable {
     private String fileSystemId;
 
     /**
+     * 只填写相对于 CFS 卷根的目录。
+例如，要把卷内已有的 &#x60;team-a&#x60; 目录挂到 Runtime 的 &#x60;/mnt/data&#x60;，填写 &#x60;path&#x3D;&quot;/team-a&quot;&#x60;、&#x60;mountPath&#x3D;&quot;/mnt/data&quot;&#x60;。
+请提前在 CFS 中创建子目录。路径开头和末尾的单个斜杠可省略。省略 &#x60;path&#x60;、传空字符串或传 &#x60;/&#x60; 时挂载整个文件系统。
+路径中不能含有 &#x60;.&#x60; 或 &#x60;..&#x60; 目录段、连续斜杠、反斜杠或控制字符。服务端拼接后的路径最多 512 个字符。
+
+     */
+    private String path;
+
+    /**
      * 挂载在 Runtime 内的路径。必须位于 /mnt 的子目录下，不能直接使用 /mnt；所有 OSS、CFS 和镜像卷挂载点不能相同，也不能互为父子路径。
      * Required:true
      */
@@ -70,6 +79,33 @@ public class CfsAccessPointConfiguration  implements java.io.Serializable {
      */
     public void setFileSystemId(String fileSystemId) {
         this.fileSystemId = fileSystemId;
+    }
+
+
+    /**
+     * get 只填写相对于 CFS 卷根的目录。
+例如，要把卷内已有的 &#x60;team-a&#x60; 目录挂到 Runtime 的 &#x60;/mnt/data&#x60;，填写 &#x60;path&#x3D;&quot;/team-a&quot;&#x60;、&#x60;mountPath&#x3D;&quot;/mnt/data&quot;&#x60;。
+请提前在 CFS 中创建子目录。路径开头和末尾的单个斜杠可省略。省略 &#x60;path&#x60;、传空字符串或传 &#x60;/&#x60; 时挂载整个文件系统。
+路径中不能含有 &#x60;.&#x60; 或 &#x60;..&#x60; 目录段、连续斜杠、反斜杠或控制字符。服务端拼接后的路径最多 512 个字符。
+
+     *
+     * @return
+     */
+    public String getPath() {
+        return path;
+    }
+
+    /**
+     * set 只填写相对于 CFS 卷根的目录。
+例如，要把卷内已有的 &#x60;team-a&#x60; 目录挂到 Runtime 的 &#x60;/mnt/data&#x60;，填写 &#x60;path&#x3D;&quot;/team-a&quot;&#x60;、&#x60;mountPath&#x3D;&quot;/mnt/data&quot;&#x60;。
+请提前在 CFS 中创建子目录。路径开头和末尾的单个斜杠可省略。省略 &#x60;path&#x60;、传空字符串或传 &#x60;/&#x60; 时挂载整个文件系统。
+路径中不能含有 &#x60;.&#x60; 或 &#x60;..&#x60; 目录段、连续斜杠、反斜杠或控制字符。服务端拼接后的路径最多 512 个字符。
+
+     *
+     * @param path
+     */
+    public void setPath(String path) {
+        this.path = path;
     }
 
 
@@ -120,6 +156,26 @@ public class CfsAccessPointConfiguration  implements java.io.Serializable {
      */
     public CfsAccessPointConfiguration fileSystemId(String fileSystemId) {
         this.fileSystemId = fileSystemId;
+        return this;
+    }
+
+
+    /**
+     * set 只填写相对于 CFS 卷根的目录。
+例如，要把卷内已有的 &#x60;team-a&#x60; 目录挂到 Runtime 的 &#x60;/mnt/data&#x60;，填写 &#x60;path&#x3D;&quot;/team-a&quot;&#x60;、&#x60;mountPath&#x3D;&quot;/mnt/data&quot;&#x60;。
+请提前在 CFS 中创建子目录。路径开头和末尾的单个斜杠可省略。省略 &#x60;path&#x60;、传空字符串或传 &#x60;/&#x60; 时挂载整个文件系统。
+路径中不能含有 &#x60;.&#x60; 或 &#x60;..&#x60; 目录段、连续斜杠、反斜杠或控制字符。服务端拼接后的路径最多 512 个字符。
+
+     *
+     * @param path 只填写相对于 CFS 卷根的目录。
+例如，要把卷内已有的 &#x60;team-a&#x60; 目录挂到 Runtime 的 &#x60;/mnt/data&#x60;，填写 &#x60;path&#x3D;&quot;/team-a&quot;&#x60;、&#x60;mountPath&#x3D;&quot;/mnt/data&quot;&#x60;。
+请提前在 CFS 中创建子目录。路径开头和末尾的单个斜杠可省略。省略 &#x60;path&#x60;、传空字符串或传 &#x60;/&#x60; 时挂载整个文件系统。
+路径中不能含有 &#x60;.&#x60; 或 &#x60;..&#x60; 目录段、连续斜杠、反斜杠或控制字符。服务端拼接后的路径最多 512 个字符。
+
+     * @return CfsAccessPointConfiguration
+     */
+    public CfsAccessPointConfiguration path(String path) {
+        this.path = path;
         return this;
     }
 

@@ -38,6 +38,11 @@ public class CfsAccessPointView  implements java.io.Serializable {
     private String fileSystemId;
 
     /**
+     * 此版本挂载的 CFS 卷内子目录，以 / 开头，例如 /teams/a。挂载卷根时省略此字段。
+     */
+    private String path;
+
+    /**
      * 挂载在 Runtime 内的路径
      */
     private String mountPath;
@@ -65,6 +70,25 @@ public class CfsAccessPointView  implements java.io.Serializable {
      */
     public void setFileSystemId(String fileSystemId) {
         this.fileSystemId = fileSystemId;
+    }
+
+
+    /**
+     * get 此版本挂载的 CFS 卷内子目录，以 / 开头，例如 /teams/a。挂载卷根时省略此字段。
+     *
+     * @return
+     */
+    public String getPath() {
+        return path;
+    }
+
+    /**
+     * set 此版本挂载的 CFS 卷内子目录，以 / 开头，例如 /teams/a。挂载卷根时省略此字段。
+     *
+     * @param path
+     */
+    public void setPath(String path) {
+        this.path = path;
     }
 
 
@@ -115,6 +139,18 @@ public class CfsAccessPointView  implements java.io.Serializable {
      */
     public CfsAccessPointView fileSystemId(String fileSystemId) {
         this.fileSystemId = fileSystemId;
+        return this;
+    }
+
+
+    /**
+     * set 此版本挂载的 CFS 卷内子目录，以 / 开头，例如 /teams/a。挂载卷根时省略此字段。
+     *
+     * @param path 此版本挂载的 CFS 卷内子目录，以 / 开头，例如 /teams/a。挂载卷根时省略此字段。
+     * @return CfsAccessPointView
+     */
+    public CfsAccessPointView path(String path) {
+        this.path = path;
         return this;
     }
 
