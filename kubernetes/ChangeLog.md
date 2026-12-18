@@ -1,13 +1,14 @@
 # 更新历史
 
-API版本：1.4.18
+API版本：1.4.19
 
-| 发布时间       | 版本号    | 更新     | 说明                                                                                                                                                                                          |
-|------------|--------| -------- |---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 2026-12-10       | —      | 更新接口 | resetNode 受理响应新增 operationId，可通过 describeOperation 查询节点重置实际执行的 JKE 步骤（recover/stop/rebuild/start）；新增 node_reset 操作类型及 `JKE.NODE_RESET.FAILED`、`JKE.NODE_RESET.OUTCOME_UNKNOWN` 错误码，后者需人工对账。 |
-| 未发布        | —      | 新增接口 | `describeMonitorCluster` 查询监控实例列表，支持按 instanceId、instanceName、instanceStatus、enableSecondMonitor 过滤，返回实例ID、名称、状态及是否开启第二监控。
-| 2026-11-20        | —      | 新增接口 | `describeLatestOperations` 批量查询最新操作摘要，`describeOperations` 批量查询详情；保留资源隔离、所有者鉴权与单项投影失败信息。                                                                                                    |
-| 2026-11-20        | —      | 新增接口 | `describeLatestOperation` 支持按 clusterId、可选 nodeGroupId 和 operationType 查询最新操作，返回与批量查询一致的扁平摘要及建议轮询间隔；两个 latest 仅返回 currentStageId，阶段明细需调用详情接口；保留无匹配记录时的空 operationId/operationType。          |
+| 发布时间     | 版本号    | 更新     | 说明                                                                                                                                                                                          |
+|----------|--------| -------- |---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 2026-12-17 | 1.4.19 | 更新接口 | resetNode 支持密钥                                                                                                                                                                              |
+| 2026-12-10 | —      | 更新接口 | resetNode 受理响应新增 operationId，可通过 describeOperation 查询节点重置实际执行的 JKE 步骤（recover/stop/rebuild/start）；新增 node_reset 操作类型及 `JKE.NODE_RESET.FAILED`、`JKE.NODE_RESET.OUTCOME_UNKNOWN` 错误码，后者需人工对账。 |
+| 未发布      | —      | 新增接口 | `describeMonitorCluster` 查询监控实例列表，支持按 instanceId、instanceName、instanceStatus、enableSecondMonitor 过滤，返回实例ID、名称、状态及是否开启第二监控。                                                                  
+| 2026-11-20 | —      | 新增接口 | `describeLatestOperations` 批量查询最新操作摘要，`describeOperations` 批量查询详情；保留资源隔离、所有者鉴权与单项投影失败信息。                                                                                                    |
+| 2026-11-20 | —      | 新增接口 | `describeLatestOperation` 支持按 clusterId、可选 nodeGroupId 和 operationType 查询最新操作，返回与批量查询一致的扁平摘要及建议轮询间隔；两个 latest 仅返回 currentStageId，阶段明细需调用详情接口；保留无匹配记录时的空 operationId/operationType。          |
 | 2026-11-16 | 1.4.17 | 更新接口 | * 创建异构节点组支持自定义子网、创建异构节点组以及导入节点支持密钥                                                                                                                                                          |
 | 2026-11-13 | 1.4.16 | 更新接口 | * reset节点支持recover                                                                                                                                                                          |
 | 2026-11-12 | 1.4.15 | 更新接口 | * AddClusterNetworkDetail接口对外发布                                                                                                                                                             |
@@ -37,7 +38,7 @@ API版本：1.4.18
 | 2025-03-15 | 1.2.8  | 新增接口 | * 更新apiserver访问白名单                                                                                                                                                                          |
 | 2024-05-18 | 1.2.7  | 新增功能 | * 对接标签资源组                                                                                                                                                                                   |
 | 2023-06-17 | 1.2.6  | 新增接口 | * 新增补充ACL规则的接口                                                                                                                                                                              |
-| 2023-04-4  | 1.2.5  | 新增功能 | * 新增pod子网支持关联命名空间                                                                                                                                                                           |
+| 2023-04-4 | 1.2.5  | 新增功能 | * 新增pod子网支持关联命名空间                                                                                                                                                                           |
 | 2023-03-21 | 1.2.4  | 新增接口 | * 增加修改工作节点组密码接口                                                                                                                                                                             |
 | 2023-02-14 | 1.2.3  | 新增接口 | * 增加打开/关闭公网访问能力 接口                                                                                                                                                                          |
 | 2022-11-04 | 1.2.2  | 下线     | * 下线节点自动修复                                                                                                                                                                                  |
