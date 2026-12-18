@@ -24,6 +24,8 @@
 
 package com.jdcloud.sdk.service.kubernetes.model;
 
+import java.util.List;
+import java.util.ArrayList;
 import com.jdcloud.sdk.annotation.Required;
 import com.jdcloud.sdk.service.JdcloudRequest;
 
@@ -56,6 +58,11 @@ public class ResetNodeRequest extends JdcloudRequest implements java.io.Serializ
      */
     private Boolean recover;
 
+    /**
+     * SSH密钥对名称（可选），当前仅支持一个。使用中的SSH密钥请勿删除。若不传则沿用节点组已有密钥，如果节点组未设置密钥则忽略
+     */
+    
+    private List<String> keyNames;
     /**
      * 重置密码（可选），若不传则沿用节点组或集群已有密码
      */
@@ -153,6 +160,25 @@ public class ResetNodeRequest extends JdcloudRequest implements java.io.Serializ
      */
     public void setRecover(Boolean recover) {
         this.recover = recover;
+    }
+
+
+    /**
+    * get SSH密钥对名称（可选），当前仅支持一个。使用中的SSH密钥请勿删除。若不传则沿用节点组已有密钥，如果节点组未设置密钥则忽略
+    *
+    * @return
+    */
+    public List<String> getKeyNames() {
+        return keyNames;
+    }
+
+    /**
+    * set SSH密钥对名称（可选），当前仅支持一个。使用中的SSH密钥请勿删除。若不传则沿用节点组已有密钥，如果节点组未设置密钥则忽略
+    *
+    * @param keyNames
+    */
+    public void setKeyNames(List<String> keyNames) {
+        this.keyNames = keyNames;
     }
 
 
@@ -327,6 +353,18 @@ public class ResetNodeRequest extends JdcloudRequest implements java.io.Serializ
 
 
     /**
+    * set SSH密钥对名称（可选），当前仅支持一个。使用中的SSH密钥请勿删除。若不传则沿用节点组已有密钥，如果节点组未设置密钥则忽略
+    *
+    * @param keyNames SSH密钥对名称（可选），当前仅支持一个。使用中的SSH密钥请勿删除。若不传则沿用节点组已有密钥，如果节点组未设置密钥则忽略
+    * @return ResetNodeRequest
+    */
+    public ResetNodeRequest keyNames(List<String> keyNames) {
+        this.keyNames = keyNames;
+        return this;
+    }
+
+
+    /**
      * set 重置密码（可选），若不传则沿用节点组或集群已有密码
      *
      * @param password 重置密码（可选），若不传则沿用节点组或集群已有密码
@@ -410,4 +448,16 @@ public class ResetNodeRequest extends JdcloudRequest implements java.io.Serializ
     }
 
 
+
+    /**
+     * add item to SSH密钥对名称（可选），当前仅支持一个。使用中的SSH密钥请勿删除。若不传则沿用节点组已有密钥，如果节点组未设置密钥则忽略
+     *
+     * @param keyName
+     */
+    public void addKeyName(String keyName) {
+        if (this.keyNames == null) {
+            this.keyNames = new ArrayList<>();
+        }
+        this.keyNames.add(keyName);
+    }
 }
