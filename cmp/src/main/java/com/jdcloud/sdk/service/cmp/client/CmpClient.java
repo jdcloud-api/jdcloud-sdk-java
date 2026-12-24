@@ -162,9 +162,8 @@ public class CmpClient extends JdcloudClient {
 
     /**
      * 查询异构计算实例运维事件。接口始终按资源维度聚合并分页，即使filters中传入resourceId，也仅返回资源摘要，不返回事件明细。
-nodeState和authorizationState会在资源聚合后进行过滤；同一字段传入多个值时为OR，不同字段同时传入时为AND。
-totalCount始终表示聚合及状态过滤后满足条件的唯一资源总数；仅传入一个resourceId时，totalCount只能为0或1。
-默认按create_time降序排列。
+resourceType会在资源聚合阶段过滤，未传时不按资源类型过滤；nodeState和authorizationState会在资源聚合后进行过滤；同一字段传入多个值时为OR，不同字段同时传入时为AND。
+totalCount始终表示聚合及状态过滤后满足条件的唯一资源总数；仅传入一个resourceId时，totalCount只能为0或1。默认按create_time降序排列。
 
      *
      * @param request
