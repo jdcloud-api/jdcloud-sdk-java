@@ -89,7 +89,8 @@ public class DescribeMaintenanceEventsRequest extends JdcloudRequest implements 
      * &lt;b&gt;filters 中支持使用以下关键字进行过滤&lt;/b&gt;
 &#x60;eventId&#x60;: 运维事件ID，精确匹配，支持多个。
 &#x60;resourceId&#x60;: 资源ID，精确匹配，支持多个。
-&#x60;eventStatus&#x60;: 运维事件状态，精确匹配，支持多个。
+&#x60;eventStatus&#x60;: 运维事件状态，精确匹配，支持多个；Avoided（已避免）事件不会返回，显式传入Avoided时返回空列表。
+&#x60;resourceType&#x60;: 资源类型，精确匹配，可传多个值但仅第一个非空值生效，取值忽略大小写；常用值为kvm、hpc、docker，未知值返回空结果。未传或取值全部为空白时不按资源类型过滤；过滤在分页和totalCount统计前生效。
 
      */
     
@@ -251,7 +252,8 @@ public class DescribeMaintenanceEventsRequest extends JdcloudRequest implements 
     * get &lt;b&gt;filters 中支持使用以下关键字进行过滤&lt;/b&gt;
 &#x60;eventId&#x60;: 运维事件ID，精确匹配，支持多个。
 &#x60;resourceId&#x60;: 资源ID，精确匹配，支持多个。
-&#x60;eventStatus&#x60;: 运维事件状态，精确匹配，支持多个。
+&#x60;eventStatus&#x60;: 运维事件状态，精确匹配，支持多个；Avoided（已避免）事件不会返回，显式传入Avoided时返回空列表。
+&#x60;resourceType&#x60;: 资源类型，精确匹配，可传多个值但仅第一个非空值生效，取值忽略大小写；常用值为kvm、hpc、docker，未知值返回空结果。未传或取值全部为空白时不按资源类型过滤；过滤在分页和totalCount统计前生效。
 
     *
     * @return
@@ -264,7 +266,8 @@ public class DescribeMaintenanceEventsRequest extends JdcloudRequest implements 
     * set &lt;b&gt;filters 中支持使用以下关键字进行过滤&lt;/b&gt;
 &#x60;eventId&#x60;: 运维事件ID，精确匹配，支持多个。
 &#x60;resourceId&#x60;: 资源ID，精确匹配，支持多个。
-&#x60;eventStatus&#x60;: 运维事件状态，精确匹配，支持多个。
+&#x60;eventStatus&#x60;: 运维事件状态，精确匹配，支持多个；Avoided（已避免）事件不会返回，显式传入Avoided时返回空列表。
+&#x60;resourceType&#x60;: 资源类型，精确匹配，可传多个值但仅第一个非空值生效，取值忽略大小写；常用值为kvm、hpc、docker，未知值返回空结果。未传或取值全部为空白时不按资源类型过滤；过滤在分页和totalCount统计前生效。
 
     *
     * @param filters
@@ -400,13 +403,15 @@ public class DescribeMaintenanceEventsRequest extends JdcloudRequest implements 
     * set &lt;b&gt;filters 中支持使用以下关键字进行过滤&lt;/b&gt;
 &#x60;eventId&#x60;: 运维事件ID，精确匹配，支持多个。
 &#x60;resourceId&#x60;: 资源ID，精确匹配，支持多个。
-&#x60;eventStatus&#x60;: 运维事件状态，精确匹配，支持多个。
+&#x60;eventStatus&#x60;: 运维事件状态，精确匹配，支持多个；Avoided（已避免）事件不会返回，显式传入Avoided时返回空列表。
+&#x60;resourceType&#x60;: 资源类型，精确匹配，可传多个值但仅第一个非空值生效，取值忽略大小写；常用值为kvm、hpc、docker，未知值返回空结果。未传或取值全部为空白时不按资源类型过滤；过滤在分页和totalCount统计前生效。
 
     *
     * @param filters &lt;b&gt;filters 中支持使用以下关键字进行过滤&lt;/b&gt;
 &#x60;eventId&#x60;: 运维事件ID，精确匹配，支持多个。
 &#x60;resourceId&#x60;: 资源ID，精确匹配，支持多个。
-&#x60;eventStatus&#x60;: 运维事件状态，精确匹配，支持多个。
+&#x60;eventStatus&#x60;: 运维事件状态，精确匹配，支持多个；Avoided（已避免）事件不会返回，显式传入Avoided时返回空列表。
+&#x60;resourceType&#x60;: 资源类型，精确匹配，可传多个值但仅第一个非空值生效，取值忽略大小写；常用值为kvm、hpc、docker，未知值返回空结果。未传或取值全部为空白时不按资源类型过滤；过滤在分页和totalCount统计前生效。
 
     * @return DescribeMaintenanceEventsRequest
     */
@@ -433,7 +438,8 @@ public class DescribeMaintenanceEventsRequest extends JdcloudRequest implements 
      * add item to &lt;b&gt;filters 中支持使用以下关键字进行过滤&lt;/b&gt;
 &#x60;eventId&#x60;: 运维事件ID，精确匹配，支持多个。
 &#x60;resourceId&#x60;: 资源ID，精确匹配，支持多个。
-&#x60;eventStatus&#x60;: 运维事件状态，精确匹配，支持多个。
+&#x60;eventStatus&#x60;: 运维事件状态，精确匹配，支持多个；Avoided（已避免）事件不会返回，显式传入Avoided时返回空列表。
+&#x60;resourceType&#x60;: 资源类型，精确匹配，可传多个值但仅第一个非空值生效，取值忽略大小写；常用值为kvm、hpc、docker，未知值返回空结果。未传或取值全部为空白时不按资源类型过滤；过滤在分页和totalCount统计前生效。
 
      *
      * @param filter

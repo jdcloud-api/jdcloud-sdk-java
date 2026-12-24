@@ -40,14 +40,14 @@ public class MaintenanceEvent  implements java.io.Serializable {
     /**
      * 运维事件状态
 - SreConfirm：等待管理员审核
+- Avoided：已规避
 - Inquiring：等待授权
 - Scheduled：等待执行
-- Avoided：已避免
 - Executing：执行中
 - Executed：已完成
 - Canceled：已取消
 - Failed：执行失败
-- Reject：已拒绝（灰度状态，未开放）
+- Reject：已拒绝
 
      */
     private String eventState;
@@ -198,14 +198,14 @@ eventState表示事件处理阶段，Executed不应单独用于判断底层资�
     /**
      * get 运维事件状态
 - SreConfirm：等待管理员审核
+- Avoided：已规避
 - Inquiring：等待授权
 - Scheduled：等待执行
-- Avoided：已避免
 - Executing：执行中
 - Executed：已完成
 - Canceled：已取消
 - Failed：执行失败
-- Reject：已拒绝（灰度状态，未开放）
+- Reject：已拒绝
 
      *
      * @return
@@ -217,14 +217,14 @@ eventState表示事件处理阶段，Executed不应单独用于判断底层资�
     /**
      * set 运维事件状态
 - SreConfirm：等待管理员审核
+- Avoided：已规避
 - Inquiring：等待授权
 - Scheduled：等待执行
-- Avoided：已避免
 - Executing：执行中
 - Executed：已完成
 - Canceled：已取消
 - Failed：执行失败
-- Reject：已拒绝（灰度状态，未开放）
+- Reject：已拒绝
 
      *
      * @param eventState
@@ -656,26 +656,26 @@ eventState表示事件处理阶段，Executed不应单独用于判断底层资�
     /**
      * set 运维事件状态
 - SreConfirm：等待管理员审核
+- Avoided：已规避
 - Inquiring：等待授权
 - Scheduled：等待执行
-- Avoided：已避免
 - Executing：执行中
 - Executed：已完成
 - Canceled：已取消
 - Failed：执行失败
-- Reject：已拒绝（灰度状态，未开放）
+- Reject：已拒绝
 
      *
      * @param eventState 运维事件状态
 - SreConfirm：等待管理员审核
+- Avoided：已规避
 - Inquiring：等待授权
 - Scheduled：等待执行
-- Avoided：已避免
 - Executing：执行中
 - Executed：已完成
 - Canceled：已取消
 - Failed：执行失败
-- Reject：已拒绝（灰度状态，未开放）
+- Reject：已拒绝
 
      * @return MaintenanceEvent
      */
